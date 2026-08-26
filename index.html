@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sports &mdash; Corinne Joye Votaw</title>
+<meta name="description" content="Sports photography by Corinne Joye Votaw.">
+<link rel="canonical" href="https://www.corinnejoye.com/">
+
+<meta property="og:site_name" content="Corinne Joye Votaw">
+<meta property="og:title" content="Sports &mdash; Corinne Joye Votaw">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.corinnejoye.com/">
+<meta property="og:image" content="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/9a069217-c4a1-4d12-ac2c-2abcd7bb9655/CV108392.jpg?format=2500w">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sports &mdash; Corinne Joye Votaw">
+
+<style>
+  :root {
+    --ink: #131313;
+    --paper: #ffffff;
+    --muted: #8a8a8a;
+    --rule: #e6e6e6;
+    --gap: 14px;
+    --pad: 32px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .skip {
+    position: absolute;
+    left: -9999px;
+  }
+  .skip:focus {
+    left: var(--pad);
+    top: 12px;
+    z-index: 100;
+    padding: 10px 14px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* ---------- header ---------- */
+
+  .masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 30px var(--pad) 26px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .wordmark {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .nav a {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 4px 0;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .nav a:hover,
+  .nav a:focus-visible { color: var(--ink); border-bottom-color: var(--ink); }
+  .nav a[aria-current="page"] { color: var(--ink); }
+
+  .nav .icons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-left: 6px;
+    border-left: 1px solid var(--rule);
+  }
+  .nav .icons a { border: 0; padding: 0; color: var(--muted); display: flex; }
+  .nav .icons a:hover, .nav .icons a:focus-visible { color: var(--ink); }
+  .nav .icons svg { width: 17px; height: 17px; display: block; }
+
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: 0;
+    padding: 6px;
+    cursor: pointer;
+    color: var(--ink);
+    font: inherit;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- gallery ---------- */
+
+  main { padding: var(--pad); }
+
+  .gallery {
+    column-count: 3;
+    column-gap: var(--gap);
+  }
+
+  .shot {
+    margin: 0 0 var(--gap);
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+  }
+
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #f2f2f2;
+    cursor: zoom-in;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .shot img.is-loaded { opacity: 1; }
+
+  /* ---------- footer ---------- */
+
+  footer {
+    padding: 44px var(--pad) 56px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ---------- lightbox ---------- */
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.985);
+  }
+  .lightbox[open], .lightbox.is-open { display: flex; }
+
+  .lightbox img {
+    max-width: calc(100vw - 132px);
+    max-height: calc(100vh - 112px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .lb-btn {
+    position: absolute;
+    background: none;
+    border: 0;
+    padding: 14px;
+    cursor: pointer;
+    color: var(--ink);
+    line-height: 0;
+    opacity: 0.55;
+    transition: opacity 0.2s ease;
+  }
+  .lb-btn:hover, .lb-btn:focus-visible { opacity: 1; }
+  .lb-btn svg { width: 22px; height: 22px; }
+  .lb-close { top: 14px; right: 16px; }
+  .lb-prev { left: 10px; top: 50%; transform: translateY(-50%); }
+  .lb-next { right: 10px; top: 50%; transform: translateY(-50%); }
+
+  .lb-count {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--muted);
+  }
+
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  /* ---------- responsive ---------- */
+
+  @media (max-width: 1100px) {
+    .gallery { column-count: 2; }
+  }
+
+  @media (max-width: 700px) {
+    :root { --pad: 18px; --gap: 10px; }
+
+    .masthead { flex-wrap: wrap; padding-top: 20px; padding-bottom: 18px; }
+    .menu-toggle { display: block; }
+    .nav {
+      display: none;
+      flex-basis: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+      padding-top: 22px;
+    }
+    .nav.is-open { display: flex; }
+    .nav .icons { border-left: 0; padding-left: 0; }
+
+    .gallery { column-count: 1; }
+    .lightbox img { max-width: calc(100vw - 24px); max-height: calc(100vh - 130px); }
+    .lb-prev { left: 0; }
+    .lb-next { right: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+    .shot img { opacity: 1; }
+  }
+</style>
+</head>
+
+<body>
+<a class="skip" href="#gallery">Skip to content</a>
+
+<header class="masthead">
+  <a class="wordmark" href="/">Corinne Joye Votaw</a>
+
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+
+  <nav class="nav" id="nav">
+    <a href="/" aria-current="page">Sports</a>
+    <a href="/sportraits/">Sportraits</a>
+    <a href="/videos/">Videos</a>
+    <span class="icons">
+      <a href="https://www.instagram.com/corinnejoyevotaw/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <a href="mailto:corinnevotaw@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>
+          <path d="M3 6.5l9 6 9-6"/>
+        </svg>
+      </a>
+    </span>
+  </nav>
+</header>
+
+<main>
+  <div class="gallery" id="gallery">
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/9a069217-c4a1-4d12-ac2c-2abcd7bb9655/CV108392.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/9a069217-c4a1-4d12-ac2c-2abcd7bb9655/CV108392.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/9a069217-c4a1-4d12-ac2c-2abcd7bb9655/CV108392.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/9a069217-c4a1-4d12-ac2c-2abcd7bb9655/CV108392.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/9a069217-c4a1-4d12-ac2c-2abcd7bb9655/CV108392.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/9a069217-c4a1-4d12-ac2c-2abcd7bb9655/CV108392.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/9a069217-c4a1-4d12-ac2c-2abcd7bb9655/CV108392.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="eager"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/3ee84a16-360b-4e60-80c7-93e85ec2869a/11.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/3ee84a16-360b-4e60-80c7-93e85ec2869a/11.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/3ee84a16-360b-4e60-80c7-93e85ec2869a/11.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/3ee84a16-360b-4e60-80c7-93e85ec2869a/11.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/3ee84a16-360b-4e60-80c7-93e85ec2869a/11.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/3ee84a16-360b-4e60-80c7-93e85ec2869a/11.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/3ee84a16-360b-4e60-80c7-93e85ec2869a/11.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="eager"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/835e6620-b16f-49e8-9889-b815833f324f/6.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/835e6620-b16f-49e8-9889-b815833f324f/6.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/835e6620-b16f-49e8-9889-b815833f324f/6.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/835e6620-b16f-49e8-9889-b815833f324f/6.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/835e6620-b16f-49e8-9889-b815833f324f/6.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/835e6620-b16f-49e8-9889-b815833f324f/6.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/835e6620-b16f-49e8-9889-b815833f324f/6.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="eager"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/29814f6c-518c-4fe2-b7e3-7056e52dd900/54637160636_ab4e3b27da_k.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/29814f6c-518c-4fe2-b7e3-7056e52dd900/54637160636_ab4e3b27da_k.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/29814f6c-518c-4fe2-b7e3-7056e52dd900/54637160636_ab4e3b27da_k.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/29814f6c-518c-4fe2-b7e3-7056e52dd900/54637160636_ab4e3b27da_k.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/29814f6c-518c-4fe2-b7e3-7056e52dd900/54637160636_ab4e3b27da_k.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/29814f6c-518c-4fe2-b7e3-7056e52dd900/54637160636_ab4e3b27da_k.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/29814f6c-518c-4fe2-b7e3-7056e52dd900/54637160636_ab4e3b27da_k.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="eager"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/85ec3368-0730-42b3-aa2d-3b6b91a7ff07/usafiji28977.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/85ec3368-0730-42b3-aa2d-3b6b91a7ff07/usafiji28977.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/85ec3368-0730-42b3-aa2d-3b6b91a7ff07/usafiji28977.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/85ec3368-0730-42b3-aa2d-3b6b91a7ff07/usafiji28977.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/85ec3368-0730-42b3-aa2d-3b6b91a7ff07/usafiji28977.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/85ec3368-0730-42b3-aa2d-3b6b91a7ff07/usafiji28977.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/85ec3368-0730-42b3-aa2d-3b6b91a7ff07/usafiji28977.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/0da90d74-1998-47af-bc04-53bca8c3d65b/13.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/0da90d74-1998-47af-bc04-53bca8c3d65b/13.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/0da90d74-1998-47af-bc04-53bca8c3d65b/13.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/0da90d74-1998-47af-bc04-53bca8c3d65b/13.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/0da90d74-1998-47af-bc04-53bca8c3d65b/13.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/0da90d74-1998-47af-bc04-53bca8c3d65b/13.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/0da90d74-1998-47af-bc04-53bca8c3d65b/13.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/966a81a1-698c-4962-a3ac-ac9c5b5d174e/54637160471_6472f3ad67_k.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/966a81a1-698c-4962-a3ac-ac9c5b5d174e/54637160471_6472f3ad67_k.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/966a81a1-698c-4962-a3ac-ac9c5b5d174e/54637160471_6472f3ad67_k.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/966a81a1-698c-4962-a3ac-ac9c5b5d174e/54637160471_6472f3ad67_k.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/966a81a1-698c-4962-a3ac-ac9c5b5d174e/54637160471_6472f3ad67_k.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/966a81a1-698c-4962-a3ac-ac9c5b5d174e/54637160471_6472f3ad67_k.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/966a81a1-698c-4962-a3ac-ac9c5b5d174e/54637160471_6472f3ad67_k.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/a8e41813-299d-46ee-a957-67503acf17d5/54744840431_4c5028be6a_6k.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/a8e41813-299d-46ee-a957-67503acf17d5/54744840431_4c5028be6a_6k.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/a8e41813-299d-46ee-a957-67503acf17d5/54744840431_4c5028be6a_6k.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/a8e41813-299d-46ee-a957-67503acf17d5/54744840431_4c5028be6a_6k.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/a8e41813-299d-46ee-a957-67503acf17d5/54744840431_4c5028be6a_6k.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/a8e41813-299d-46ee-a957-67503acf17d5/54744840431_4c5028be6a_6k.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/a8e41813-299d-46ee-a957-67503acf17d5/54744840431_4c5028be6a_6k.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/b4b10131-dc4b-493a-9097-3dbbd1901b8f/54636305842_faff45b888_k.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/b4b10131-dc4b-493a-9097-3dbbd1901b8f/54636305842_faff45b888_k.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/b4b10131-dc4b-493a-9097-3dbbd1901b8f/54636305842_faff45b888_k.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/b4b10131-dc4b-493a-9097-3dbbd1901b8f/54636305842_faff45b888_k.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/b4b10131-dc4b-493a-9097-3dbbd1901b8f/54636305842_faff45b888_k.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/b4b10131-dc4b-493a-9097-3dbbd1901b8f/54636305842_faff45b888_k.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/b4b10131-dc4b-493a-9097-3dbbd1901b8f/54636305842_faff45b888_k.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/29de97a6-0379-468f-9b4e-8a575d33a8f4/1.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/29de97a6-0379-468f-9b4e-8a575d33a8f4/1.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/29de97a6-0379-468f-9b4e-8a575d33a8f4/1.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/29de97a6-0379-468f-9b4e-8a575d33a8f4/1.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/29de97a6-0379-468f-9b4e-8a575d33a8f4/1.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/29de97a6-0379-468f-9b4e-8a575d33a8f4/1.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/29de97a6-0379-468f-9b4e-8a575d33a8f4/1.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/53ef9333-a740-4ebb-b1d2-4c46879e0b22/CJV01815.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/53ef9333-a740-4ebb-b1d2-4c46879e0b22/CJV01815.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/53ef9333-a740-4ebb-b1d2-4c46879e0b22/CJV01815.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/53ef9333-a740-4ebb-b1d2-4c46879e0b22/CJV01815.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/53ef9333-a740-4ebb-b1d2-4c46879e0b22/CJV01815.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/53ef9333-a740-4ebb-b1d2-4c46879e0b22/CJV01815.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/53ef9333-a740-4ebb-b1d2-4c46879e0b22/CJV01815.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/f193d381-4da3-4060-830f-b048a01e382e/5.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/f193d381-4da3-4060-830f-b048a01e382e/5.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/f193d381-4da3-4060-830f-b048a01e382e/5.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/f193d381-4da3-4060-830f-b048a01e382e/5.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/f193d381-4da3-4060-830f-b048a01e382e/5.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/f193d381-4da3-4060-830f-b048a01e382e/5.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/f193d381-4da3-4060-830f-b048a01e382e/5.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/549f90d9-e833-4b42-a41f-f58697ead75c/14.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/549f90d9-e833-4b42-a41f-f58697ead75c/14.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/549f90d9-e833-4b42-a41f-f58697ead75c/14.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/549f90d9-e833-4b42-a41f-f58697ead75c/14.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/549f90d9-e833-4b42-a41f-f58697ead75c/14.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/549f90d9-e833-4b42-a41f-f58697ead75c/14.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/549f90d9-e833-4b42-a41f-f58697ead75c/14.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/905ad6b9-3332-4d3c-a12f-feae5cef6493/54636306432_32073ba1a6_k.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/905ad6b9-3332-4d3c-a12f-feae5cef6493/54636306432_32073ba1a6_k.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/905ad6b9-3332-4d3c-a12f-feae5cef6493/54636306432_32073ba1a6_k.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/905ad6b9-3332-4d3c-a12f-feae5cef6493/54636306432_32073ba1a6_k.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/905ad6b9-3332-4d3c-a12f-feae5cef6493/54636306432_32073ba1a6_k.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/905ad6b9-3332-4d3c-a12f-feae5cef6493/54636306432_32073ba1a6_k.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/905ad6b9-3332-4d3c-a12f-feae5cef6493/54636306432_32073ba1a6_k.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/e67ada23-d979-4aae-95d5-c869af79a641/usafiji27070.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/e67ada23-d979-4aae-95d5-c869af79a641/usafiji27070.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/e67ada23-d979-4aae-95d5-c869af79a641/usafiji27070.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/e67ada23-d979-4aae-95d5-c869af79a641/usafiji27070.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/e67ada23-d979-4aae-95d5-c869af79a641/usafiji27070.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/e67ada23-d979-4aae-95d5-c869af79a641/usafiji27070.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/e67ada23-d979-4aae-95d5-c869af79a641/usafiji27070.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/dbb38be6-00e6-4dc9-bd01-546268c76cb7/54637471090_d89798edfa_k.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/dbb38be6-00e6-4dc9-bd01-546268c76cb7/54637471090_d89798edfa_k.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/dbb38be6-00e6-4dc9-bd01-546268c76cb7/54637471090_d89798edfa_k.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/dbb38be6-00e6-4dc9-bd01-546268c76cb7/54637471090_d89798edfa_k.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/dbb38be6-00e6-4dc9-bd01-546268c76cb7/54637471090_d89798edfa_k.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/dbb38be6-00e6-4dc9-bd01-546268c76cb7/54637471090_d89798edfa_k.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/dbb38be6-00e6-4dc9-bd01-546268c76cb7/54637471090_d89798edfa_k.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/62febab5-8e1e-4fdf-9189-fd4705ae0536/ang-car-35422.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/62febab5-8e1e-4fdf-9189-fd4705ae0536/ang-car-35422.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/62febab5-8e1e-4fdf-9189-fd4705ae0536/ang-car-35422.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/62febab5-8e1e-4fdf-9189-fd4705ae0536/ang-car-35422.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/62febab5-8e1e-4fdf-9189-fd4705ae0536/ang-car-35422.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/62febab5-8e1e-4fdf-9189-fd4705ae0536/ang-car-35422.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/62febab5-8e1e-4fdf-9189-fd4705ae0536/ang-car-35422.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c52df631-4804-4b70-96e7-e1a0c0c3e5e7/8.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c52df631-4804-4b70-96e7-e1a0c0c3e5e7/8.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c52df631-4804-4b70-96e7-e1a0c0c3e5e7/8.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c52df631-4804-4b70-96e7-e1a0c0c3e5e7/8.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c52df631-4804-4b70-96e7-e1a0c0c3e5e7/8.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c52df631-4804-4b70-96e7-e1a0c0c3e5e7/8.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c52df631-4804-4b70-96e7-e1a0c0c3e5e7/8.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7c165378-5798-4645-8b0e-c67cb4fbbb24/54745192130_bf36c07872_6k.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7c165378-5798-4645-8b0e-c67cb4fbbb24/54745192130_bf36c07872_6k.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7c165378-5798-4645-8b0e-c67cb4fbbb24/54745192130_bf36c07872_6k.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7c165378-5798-4645-8b0e-c67cb4fbbb24/54745192130_bf36c07872_6k.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7c165378-5798-4645-8b0e-c67cb4fbbb24/54745192130_bf36c07872_6k.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7c165378-5798-4645-8b0e-c67cb4fbbb24/54745192130_bf36c07872_6k.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7c165378-5798-4645-8b0e-c67cb4fbbb24/54745192130_bf36c07872_6k.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/87f502bc-04d3-47c1-93e6-f33b2d19dc1e/usafiji27677.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/87f502bc-04d3-47c1-93e6-f33b2d19dc1e/usafiji27677.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/87f502bc-04d3-47c1-93e6-f33b2d19dc1e/usafiji27677.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/87f502bc-04d3-47c1-93e6-f33b2d19dc1e/usafiji27677.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/87f502bc-04d3-47c1-93e6-f33b2d19dc1e/usafiji27677.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/87f502bc-04d3-47c1-93e6-f33b2d19dc1e/usafiji27677.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/87f502bc-04d3-47c1-93e6-f33b2d19dc1e/usafiji27677.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/48e07671-bad2-438b-adf5-037898e79b37/54636305457_41d68c42d3_k.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/48e07671-bad2-438b-adf5-037898e79b37/54636305457_41d68c42d3_k.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/48e07671-bad2-438b-adf5-037898e79b37/54636305457_41d68c42d3_k.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/48e07671-bad2-438b-adf5-037898e79b37/54636305457_41d68c42d3_k.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/48e07671-bad2-438b-adf5-037898e79b37/54636305457_41d68c42d3_k.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/48e07671-bad2-438b-adf5-037898e79b37/54636305457_41d68c42d3_k.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/48e07671-bad2-438b-adf5-037898e79b37/54636305457_41d68c42d3_k.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/bb38ba08-785b-405e-8229-2ffabfdc410c/54637403398_ada899bbaa_k.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/bb38ba08-785b-405e-8229-2ffabfdc410c/54637403398_ada899bbaa_k.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/bb38ba08-785b-405e-8229-2ffabfdc410c/54637403398_ada899bbaa_k.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/bb38ba08-785b-405e-8229-2ffabfdc410c/54637403398_ada899bbaa_k.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/bb38ba08-785b-405e-8229-2ffabfdc410c/54637403398_ada899bbaa_k.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/bb38ba08-785b-405e-8229-2ffabfdc410c/54637403398_ada899bbaa_k.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/bb38ba08-785b-405e-8229-2ffabfdc410c/54637403398_ada899bbaa_k.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c214bf02-078d-4a49-abc8-4e27e7f9db64/usafiji26310.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c214bf02-078d-4a49-abc8-4e27e7f9db64/usafiji26310.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c214bf02-078d-4a49-abc8-4e27e7f9db64/usafiji26310.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c214bf02-078d-4a49-abc8-4e27e7f9db64/usafiji26310.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c214bf02-078d-4a49-abc8-4e27e7f9db64/usafiji26310.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c214bf02-078d-4a49-abc8-4e27e7f9db64/usafiji26310.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c214bf02-078d-4a49-abc8-4e27e7f9db64/usafiji26310.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/56b121db-09fb-4bec-b984-5dc9ee609701/3.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/56b121db-09fb-4bec-b984-5dc9ee609701/3.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/56b121db-09fb-4bec-b984-5dc9ee609701/3.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/56b121db-09fb-4bec-b984-5dc9ee609701/3.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/56b121db-09fb-4bec-b984-5dc9ee609701/3.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/56b121db-09fb-4bec-b984-5dc9ee609701/3.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/56b121db-09fb-4bec-b984-5dc9ee609701/3.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/14cdc888-36be-4531-8e46-d918cb71146e/15.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/14cdc888-36be-4531-8e46-d918cb71146e/15.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/14cdc888-36be-4531-8e46-d918cb71146e/15.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/14cdc888-36be-4531-8e46-d918cb71146e/15.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/14cdc888-36be-4531-8e46-d918cb71146e/15.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/14cdc888-36be-4531-8e46-d918cb71146e/15.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/14cdc888-36be-4531-8e46-d918cb71146e/15.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/446b8a3d-b053-4bdb-a185-4a940d58685f/usafiji26234.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/446b8a3d-b053-4bdb-a185-4a940d58685f/usafiji26234.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/446b8a3d-b053-4bdb-a185-4a940d58685f/usafiji26234.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/446b8a3d-b053-4bdb-a185-4a940d58685f/usafiji26234.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/446b8a3d-b053-4bdb-a185-4a940d58685f/usafiji26234.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/446b8a3d-b053-4bdb-a185-4a940d58685f/usafiji26234.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/446b8a3d-b053-4bdb-a185-4a940d58685f/usafiji26234.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/059a4d0d-d458-40cb-8a4d-ad7b6aad6779/5.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/059a4d0d-d458-40cb-8a4d-ad7b6aad6779/5.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/059a4d0d-d458-40cb-8a4d-ad7b6aad6779/5.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/059a4d0d-d458-40cb-8a4d-ad7b6aad6779/5.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/059a4d0d-d458-40cb-8a4d-ad7b6aad6779/5.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/059a4d0d-d458-40cb-8a4d-ad7b6aad6779/5.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/059a4d0d-d458-40cb-8a4d-ad7b6aad6779/5.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/438e2566-9619-451b-8b0a-7c208e812eae/54637404098_02f3613c1e_k.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/438e2566-9619-451b-8b0a-7c208e812eae/54637404098_02f3613c1e_k.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/438e2566-9619-451b-8b0a-7c208e812eae/54637404098_02f3613c1e_k.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/438e2566-9619-451b-8b0a-7c208e812eae/54637404098_02f3613c1e_k.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/438e2566-9619-451b-8b0a-7c208e812eae/54637404098_02f3613c1e_k.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/438e2566-9619-451b-8b0a-7c208e812eae/54637404098_02f3613c1e_k.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/438e2566-9619-451b-8b0a-7c208e812eae/54637404098_02f3613c1e_k.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7cb7d56f-e7be-4067-bfe4-0b3434f5e6d8/54636303952_70da49df37_h.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7cb7d56f-e7be-4067-bfe4-0b3434f5e6d8/54636303952_70da49df37_h.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7cb7d56f-e7be-4067-bfe4-0b3434f5e6d8/54636303952_70da49df37_h.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7cb7d56f-e7be-4067-bfe4-0b3434f5e6d8/54636303952_70da49df37_h.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7cb7d56f-e7be-4067-bfe4-0b3434f5e6d8/54636303952_70da49df37_h.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7cb7d56f-e7be-4067-bfe4-0b3434f5e6d8/54636303952_70da49df37_h.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7cb7d56f-e7be-4067-bfe4-0b3434f5e6d8/54636303952_70da49df37_h.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/94b32276-4dda-4218-a358-d94723239f3b/54637405348_40daa6f38c_k.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/94b32276-4dda-4218-a358-d94723239f3b/54637405348_40daa6f38c_k.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/94b32276-4dda-4218-a358-d94723239f3b/54637405348_40daa6f38c_k.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/94b32276-4dda-4218-a358-d94723239f3b/54637405348_40daa6f38c_k.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/94b32276-4dda-4218-a358-d94723239f3b/54637405348_40daa6f38c_k.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/94b32276-4dda-4218-a358-d94723239f3b/54637405348_40daa6f38c_k.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/94b32276-4dda-4218-a358-d94723239f3b/54637405348_40daa6f38c_k.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/01d340f5-8efb-4abc-a363-c498a1edc1be/54637405878_a73991c824_k.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/01d340f5-8efb-4abc-a363-c498a1edc1be/54637405878_a73991c824_k.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/01d340f5-8efb-4abc-a363-c498a1edc1be/54637405878_a73991c824_k.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/01d340f5-8efb-4abc-a363-c498a1edc1be/54637405878_a73991c824_k.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/01d340f5-8efb-4abc-a363-c498a1edc1be/54637405878_a73991c824_k.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/01d340f5-8efb-4abc-a363-c498a1edc1be/54637405878_a73991c824_k.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/01d340f5-8efb-4abc-a363-c498a1edc1be/54637405878_a73991c824_k.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/05e0416c-5a01-41af-8850-dca607c4e026/16.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/05e0416c-5a01-41af-8850-dca607c4e026/16.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/05e0416c-5a01-41af-8850-dca607c4e026/16.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/05e0416c-5a01-41af-8850-dca607c4e026/16.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/05e0416c-5a01-41af-8850-dca607c4e026/16.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/05e0416c-5a01-41af-8850-dca607c4e026/16.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/05e0416c-5a01-41af-8850-dca607c4e026/16.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/0a854676-8aff-4976-9105-eab5569ad454/54637405983_a7a263773d_k.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/0a854676-8aff-4976-9105-eab5569ad454/54637405983_a7a263773d_k.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/0a854676-8aff-4976-9105-eab5569ad454/54637405983_a7a263773d_k.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/0a854676-8aff-4976-9105-eab5569ad454/54637405983_a7a263773d_k.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/0a854676-8aff-4976-9105-eab5569ad454/54637405983_a7a263773d_k.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/0a854676-8aff-4976-9105-eab5569ad454/54637405983_a7a263773d_k.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/0a854676-8aff-4976-9105-eab5569ad454/54637405983_a7a263773d_k.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c3d5bf5b-44cd-476a-8a74-d4100a85828f/usafiji26723.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c3d5bf5b-44cd-476a-8a74-d4100a85828f/usafiji26723.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c3d5bf5b-44cd-476a-8a74-d4100a85828f/usafiji26723.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c3d5bf5b-44cd-476a-8a74-d4100a85828f/usafiji26723.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c3d5bf5b-44cd-476a-8a74-d4100a85828f/usafiji26723.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c3d5bf5b-44cd-476a-8a74-d4100a85828f/usafiji26723.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c3d5bf5b-44cd-476a-8a74-d4100a85828f/usafiji26723.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/73fd0186-5aa6-4a2d-8fec-9170dedeeeeb/ang-car-33062.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/73fd0186-5aa6-4a2d-8fec-9170dedeeeeb/ang-car-33062.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/73fd0186-5aa6-4a2d-8fec-9170dedeeeeb/ang-car-33062.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/73fd0186-5aa6-4a2d-8fec-9170dedeeeeb/ang-car-33062.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/73fd0186-5aa6-4a2d-8fec-9170dedeeeeb/ang-car-33062.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/73fd0186-5aa6-4a2d-8fec-9170dedeeeeb/ang-car-33062.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/73fd0186-5aa6-4a2d-8fec-9170dedeeeeb/ang-car-33062.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/2be7d2bc-4741-4697-bce3-d55327fbfeef/3.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/2be7d2bc-4741-4697-bce3-d55327fbfeef/3.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/2be7d2bc-4741-4697-bce3-d55327fbfeef/3.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/2be7d2bc-4741-4697-bce3-d55327fbfeef/3.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/2be7d2bc-4741-4697-bce3-d55327fbfeef/3.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/2be7d2bc-4741-4697-bce3-d55327fbfeef/3.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/2be7d2bc-4741-4697-bce3-d55327fbfeef/3.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7a92c125-9666-4550-a309-650499b4f9ce/54636305672_7a955a91f6_k.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7a92c125-9666-4550-a309-650499b4f9ce/54636305672_7a955a91f6_k.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7a92c125-9666-4550-a309-650499b4f9ce/54636305672_7a955a91f6_k.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7a92c125-9666-4550-a309-650499b4f9ce/54636305672_7a955a91f6_k.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7a92c125-9666-4550-a309-650499b4f9ce/54636305672_7a955a91f6_k.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7a92c125-9666-4550-a309-650499b4f9ce/54636305672_7a955a91f6_k.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7a92c125-9666-4550-a309-650499b4f9ce/54636305672_7a955a91f6_k.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/6b235fed-321f-451b-b7de-3e02eddf20ce/54637159336_9da5e3f8b0_k.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/6b235fed-321f-451b-b7de-3e02eddf20ce/54637159336_9da5e3f8b0_k.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/6b235fed-321f-451b-b7de-3e02eddf20ce/54637159336_9da5e3f8b0_k.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/6b235fed-321f-451b-b7de-3e02eddf20ce/54637159336_9da5e3f8b0_k.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/6b235fed-321f-451b-b7de-3e02eddf20ce/54637159336_9da5e3f8b0_k.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/6b235fed-321f-451b-b7de-3e02eddf20ce/54637159336_9da5e3f8b0_k.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/6b235fed-321f-451b-b7de-3e02eddf20ce/54637159336_9da5e3f8b0_k.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/2892d473-5b7b-4e04-ae64-086e0e4cb92e/54636306382_4994df19de_k.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/2892d473-5b7b-4e04-ae64-086e0e4cb92e/54636306382_4994df19de_k.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/2892d473-5b7b-4e04-ae64-086e0e4cb92e/54636306382_4994df19de_k.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/2892d473-5b7b-4e04-ae64-086e0e4cb92e/54636306382_4994df19de_k.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/2892d473-5b7b-4e04-ae64-086e0e4cb92e/54636306382_4994df19de_k.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/2892d473-5b7b-4e04-ae64-086e0e4cb92e/54636306382_4994df19de_k.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/2892d473-5b7b-4e04-ae64-086e0e4cb92e/54636306382_4994df19de_k.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/4a2ebdf3-3b6c-49e2-b71c-929e3e4854ff/usafiji24958.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/4a2ebdf3-3b6c-49e2-b71c-929e3e4854ff/usafiji24958.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/4a2ebdf3-3b6c-49e2-b71c-929e3e4854ff/usafiji24958.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/4a2ebdf3-3b6c-49e2-b71c-929e3e4854ff/usafiji24958.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/4a2ebdf3-3b6c-49e2-b71c-929e3e4854ff/usafiji24958.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/4a2ebdf3-3b6c-49e2-b71c-929e3e4854ff/usafiji24958.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/4a2ebdf3-3b6c-49e2-b71c-929e3e4854ff/usafiji24958.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/66cef5ce-152a-4b23-8007-20a4a024b10d/10.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/66cef5ce-152a-4b23-8007-20a4a024b10d/10.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/66cef5ce-152a-4b23-8007-20a4a024b10d/10.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/66cef5ce-152a-4b23-8007-20a4a024b10d/10.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/66cef5ce-152a-4b23-8007-20a4a024b10d/10.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/66cef5ce-152a-4b23-8007-20a4a024b10d/10.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/66cef5ce-152a-4b23-8007-20a4a024b10d/10.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c617def8-238b-40c0-983c-5da35c73fa7f/12.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c617def8-238b-40c0-983c-5da35c73fa7f/12.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c617def8-238b-40c0-983c-5da35c73fa7f/12.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c617def8-238b-40c0-983c-5da35c73fa7f/12.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c617def8-238b-40c0-983c-5da35c73fa7f/12.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c617def8-238b-40c0-983c-5da35c73fa7f/12.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/c617def8-238b-40c0-983c-5da35c73fa7f/12.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7979194e-97dc-4d78-a64b-1dd782e2ba36/2.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7979194e-97dc-4d78-a64b-1dd782e2ba36/2.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7979194e-97dc-4d78-a64b-1dd782e2ba36/2.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7979194e-97dc-4d78-a64b-1dd782e2ba36/2.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7979194e-97dc-4d78-a64b-1dd782e2ba36/2.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7979194e-97dc-4d78-a64b-1dd782e2ba36/2.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/7979194e-97dc-4d78-a64b-1dd782e2ba36/2.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/3375252f-8bf5-4fe1-bd27-97971f993f12/4.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/3375252f-8bf5-4fe1-bd27-97971f993f12/4.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/3375252f-8bf5-4fe1-bd27-97971f993f12/4.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/3375252f-8bf5-4fe1-bd27-97971f993f12/4.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/3375252f-8bf5-4fe1-bd27-97971f993f12/4.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/3375252f-8bf5-4fe1-bd27-97971f993f12/4.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/3375252f-8bf5-4fe1-bd27-97971f993f12/4.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+      <figure class="shot">
+        <img
+        src="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/50768c4d-d2a0-4b64-bd15-1cb506ebeb91/7.jpg?format=1000w"
+        srcset="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/50768c4d-d2a0-4b64-bd15-1cb506ebeb91/7.jpg?format=500w 500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/50768c4d-d2a0-4b64-bd15-1cb506ebeb91/7.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/50768c4d-d2a0-4b64-bd15-1cb506ebeb91/7.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/50768c4d-d2a0-4b64-bd15-1cb506ebeb91/7.jpg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/50768c4d-d2a0-4b64-bd15-1cb506ebeb91/7.jpg?format=2500w 2500w"
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+        data-full="https://images.squarespace-cdn.com/content/v1/6813df933fedd70e4404fd71/50768c4d-d2a0-4b64-bd15-1cb506ebeb91/7.jpg?format=2500w"
+        alt="Sports photograph by Corinne Joye Votaw"
+        loading="lazy"
+        decoding="async">
+      </figure>
+  </div>
+</main>
+
+<footer>&copy; 2025 Corinne Joye Votaw</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lb-btn lb-close" type="button" aria-label="Close">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+  <button class="lb-btn lb-prev" type="button" aria-label="Previous image">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 4L7 12l8 8"/></svg>
+  </button>
+  <img id="lb-image" alt="">
+  <button class="lb-btn lb-next" type="button" aria-label="Next image">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg>
+  </button>
+  <p class="lb-count" id="lb-count"></p>
+</div>
+
+<script>
+(function () {
+  // Fade images in as they load.
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot img'));
+  shots.forEach(function (img) {
+    if (img.complete) { img.classList.add('is-loaded'); }
+    else { img.addEventListener('load', function () { img.classList.add('is-loaded'); }); }
+  });
+
+  // Mobile menu.
+  var toggle = document.querySelector('.menu-toggle');
+  var nav = document.getElementById('nav');
+  toggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // Lightbox.
+  var box = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-image');
+  var count = document.getElementById('lb-count');
+  var index = 0;
+  var lastFocus = null;
+
+  function show(i) {
+    index = (i + shots.length) % shots.length;
+    var src = shots[index];
+    lbImg.src = src.getAttribute('data-full') || src.currentSrc || src.src;
+    lbImg.alt = src.alt;
+    count.textContent = (index + 1) + ' / ' + shots.length;
+  }
+
+  function open(i) {
+    lastFocus = document.activeElement;
+    show(i);
+    box.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    box.querySelector('.lb-close').focus();
+  }
+
+  function close() {
+    box.classList.remove('is-open');
+    lbImg.removeAttribute('src');
+    document.body.style.overflow = '';
+    if (lastFocus) { lastFocus.focus(); }
+  }
+
+  shots.forEach(function (img, i) {
+    img.addEventListener('click', function () { open(i); });
+  });
+
+  box.querySelector('.lb-close').addEventListener('click', close);
+  box.querySelector('.lb-prev').addEventListener('click', function () { show(index - 1); });
+  box.querySelector('.lb-next').addEventListener('click', function () { show(index + 1); });
+
+  box.addEventListener('click', function (e) {
+    if (e.target === box || e.target === lbImg) { close(); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!box.classList.contains('is-open')) { return; }
+    if (e.key === 'Escape') { close(); }
+    if (e.key === 'ArrowLeft') { show(index - 1); }
+    if (e.key === 'ArrowRight') { show(index + 1); }
+  });
+
+  // Swipe on touch devices.
+  var startX = null;
+  box.addEventListener('touchstart', function (e) { startX = e.changedTouches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', function (e) {
+    if (startX === null) { return; }
+    var dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 45) { show(index + (dx < 0 ? 1 : -1)); }
+    startX = null;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
