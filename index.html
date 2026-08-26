@@ -73,48 +73,17 @@
     white-space: nowrap;
   }
 
-  .nav {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-  }
-
-  .nav a {
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+  .phone {
+    font-size: 12px;
+    letter-spacing: 0.18em;
     color: var(--muted);
+    white-space: nowrap;
     padding: 4px 0;
     border-bottom: 1px solid transparent;
     transition: color 0.2s ease, border-color 0.2s ease;
   }
-  .nav a:hover,
-  .nav a:focus-visible { color: var(--ink); border-bottom-color: var(--ink); }
-  .nav a[aria-current="page"] { color: var(--ink); }
-
-  .nav .icons {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding-left: 6px;
-    border-left: 1px solid var(--rule);
-  }
-  .nav .icons a { border: 0; padding: 0; color: var(--muted); display: flex; }
-  .nav .icons a:hover, .nav .icons a:focus-visible { color: var(--ink); }
-  .nav .icons svg { width: 17px; height: 17px; display: block; }
-
-  .menu-toggle {
-    display: none;
-    background: none;
-    border: 0;
-    padding: 6px;
-    cursor: pointer;
-    color: var(--ink);
-    font: inherit;
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-  }
+  .phone:hover,
+  .phone:focus-visible { color: var(--ink); border-bottom-color: var(--ink); }
 
   /* ---------- gallery ---------- */
 
@@ -213,18 +182,9 @@
   @media (max-width: 700px) {
     :root { --pad: 18px; --gap: 10px; }
 
-    .masthead { flex-wrap: wrap; padding-top: 20px; padding-bottom: 18px; }
-    .menu-toggle { display: block; }
-    .nav {
-      display: none;
-      flex-basis: 100%;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 18px;
-      padding-top: 22px;
-    }
-    .nav.is-open { display: flex; }
-    .nav .icons { border-left: 0; padding-left: 0; }
+    .masthead { gap: 14px; padding-top: 20px; padding-bottom: 18px; }
+    .wordmark { font-size: 12px; letter-spacing: 0.16em; white-space: normal; }
+    .phone { font-size: 11px; letter-spacing: 0.12em; }
 
     .gallery { column-count: 1; }
     .lightbox img { max-width: calc(100vw - 24px); max-height: calc(100vh - 130px); }
@@ -245,28 +205,7 @@
 <header class="masthead">
   <a class="wordmark" href="/">Corinne Joye Votaw</a>
 
-  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-
-  <nav class="nav" id="nav">
-    <a href="/" aria-current="page">Sports</a>
-    <a href="/sportraits/">Sportraits</a>
-    <a href="/videos/">Videos</a>
-    <span class="icons">
-      <a href="https://www.instagram.com/corinnejoyevotaw/" target="_blank" rel="noopener" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="5"/>
-          <circle cx="12" cy="12" r="4"/>
-          <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/>
-        </svg>
-      </a>
-      <a href="mailto:corinnevotaw@gmail.com" aria-label="Email">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-          <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>
-          <path d="M3 6.5l9 6 9-6"/>
-        </svg>
-      </a>
-    </span>
-  </nav>
+  <a class="phone" href="tel:+13039569684">303-956-9684</a>
 </header>
 
 <main>
@@ -747,14 +686,6 @@
   shots.forEach(function (img) {
     if (img.complete) { img.classList.add('is-loaded'); }
     else { img.addEventListener('load', function () { img.classList.add('is-loaded'); }); }
-  });
-
-  // Mobile menu.
-  var toggle = document.querySelector('.menu-toggle');
-  var nav = document.getElementById('nav');
-  toggle.addEventListener('click', function () {
-    var open = nav.classList.toggle('is-open');
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
   // Lightbox.
